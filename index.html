@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quer namorar comigo?</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffeef6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #ff4d79;
+      margin-bottom: 30px;
+    }
+    button {
+      font-size: 1.2rem;
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #sim {
+      background-color: #ff4d79;
+      color: white;
+    }
+    #sim:hover {
+      background-color: #ff80a1;
+    }
+    #nao {
+      background-color: #ccc;
+      color: #333;
+    }
+    #nao:hover {
+      background-color: #999;
+      color: white;
+    }
+    img {
+      margin-top: 30px;
+      width: 300px;
+      border-radius: 15px;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>Quer namorar comigo? 💖</h1>
+  <div>
+    <button id="sim">Sim 😍</button>
+    <button id="nao">Não 😢</button>
+  </div>
+  <img id="imagem" alt="resposta">
+
+  <!-- Biblioteca de confete -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const sim = document.getElementById("sim");
+    const nao = document.getElementById("nao");
+    const imagem = document.getElementById("imagem");
+
+    sim.addEventListener("click", () => {
+      imagem.src = "duda.jpg";
+      imagem.style.display = "block";
+
+      // Solta o confete 🎉
+      confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 },
+        colors: ['#ff4d79', '#ffb3c6', '#ffffff']
+      });
+    });
+
+    nao.addEventListener("click", () => {
+      imagem.src = "gatotriste.jpg";
+      imagem.style.display = "block";
+    });
+  </script>
+</body>
+</html>
